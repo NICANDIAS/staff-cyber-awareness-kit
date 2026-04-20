@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awareness Stats</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <div class="card">
+            <h1>Awareness Activity Stats</h1>
+
+            <div class="stat-box">
+                <h2>Email challenge – Resource Centre opens (Legitimate)</h2>
+                <p class="stat-number">{{ safe_mail_count }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>Email challenge – Staff Updates opens (Phishing)</h2>
+                <p class="stat-number">{{ awareness_mail_count }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>QR challenge – Event Information opens (Legitimate)</h2>
+                <p class="stat-number">{{ safe_qr_count }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>QR challenge – Quick Access opens (Phishing)</h2>
+                <p class="stat-number">{{ awareness_qr_count }}</p>
+            </div>
+
+            <div class="button-group">
+                <a class="action-btn" href="/">Home</a>
+                <a class="action-btn" href="/inbox">Email Challenge</a>
+                <a class="action-btn" href="/qr-challenge">QR Challenge</a>
+                <a class="danger-btn" href="/reset">Reset Counts</a>
+            </div>
+
+            <p class="small">These are total page visits only.</p>
+        </div>
+    </main>
+</body>
+</html>

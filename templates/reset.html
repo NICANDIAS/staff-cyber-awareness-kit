@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Counts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <div class="card warning">
+            <h1>Reset Counts</h1>
+            <p>This will reset all activity counts to zero.</p>
+
+            <form method="POST">
+                <div class="button-group">
+                    <button class="danger-btn" type="submit">Yes, reset counts</button>
+                    <a class="action-btn" href="/stats">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

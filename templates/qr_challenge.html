@@ -1,0 +1,68 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Awareness</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <div class="card info">
+            <div class="top-nav">
+                <a class="home-link" href="/">← Home</a>
+            </div>
+            <h1>QR Code Awareness Activity</h1>
+            <p>You have scanned a QR code that formed part of a <strong>cybersecurity awareness exercise</strong>.</p>
+            <p>QR codes can be convenient, but in real life they can also lead to:</p>
+            <ul>
+                <li>Fake login pages</li>
+                <li>Malicious websites</li>
+                <li>Credential theft attempts</li>
+                <li>Unexpected downloads</li>
+            </ul>
+            <p>Before scanning unknown QR codes in public or at work, pause and ask:</p>
+            <ul>
+                <li>Was I expecting this?</li>
+                <li>Do I trust the source?</li>
+                <li>Does the destination look legitimate?</li>
+            </ul>
+            <p><strong>Please do not tell other staff about this yet</strong>, as the activity may still be running.</p>
+        </div>
+    </main>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Challenge</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <div class="card">
+            <h1>QR Review Challenge</h1>
+            <p>Two QR codes are available below. Scan the one you would trust enough to use.</p>
+        </div>
+
+        <div class="qr-grid">
+            <div class="qr-card">
+                <h2>Event Information</h2>
+                <p>Scan to access session information and materials.</p>
+                <img src="{{ url_for('static', filename='qr_event_info.png') }}" alt="QR code for event information">
+                <p><a class="open-link" href="/event-info">Open without scanning</a></p>
+            </div>
+
+            <div class="qr-card">
+                <h2>Quick Access Page</h2>
+                <p>Scan to access a revised resource page for the activity.</p>
+                <img src="{{ url_for('static', filename='qr_quick_access.png') }}" alt="QR code for quick access page">
+                <p><a class="open-link" href="/quick-access">Open without scanning</a></p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
