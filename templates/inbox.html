@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox Review</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="mail-shell">
+        <aside class="sidebar">
+            <h2>Mail</h2>
+            <ul>
+                <li class="active">Inbox</li>
+                <li>Sent</li>
+                <li>Drafts</li>
+                <li>Archive</li>
+            </ul>
+        </aside>
+
+        <section class="mail-content">
+            <div class="mail-toolbar">
+                <div class="top-nav">
+                    <a class="home-link" href="/">← Home</a>
+                </div>
+                <h1>Inbox Review</h1>
+                <p>Open the message you would trust enough to use.</p>
+            </div>
+
+            <div class="message-preview">
+                <div class="message-meta">
+                    <span class="from">Session Materials Team</span>
+                    <span class="time">09:12</span>
+                </div>
+                <div class="subject">Updated Resource Pack for Today’s Session</div>
+                <div class="snippet">The updated resource pack for today’s staff activity is now available.</div>
+                <a class="open-link" href="/mail-1">Open message</a>
+            </div>
+
+            <div class="message-preview">
+                <div class="message-meta">
+                    <span class="from">Staff Resource Desk</span>
+                    <span class="time">09:14</span>
+                </div>
+                <div class="subject">Revised Staff Resource Access</div>
+                <div class="snippet">A revised access page has been made available for staff reference.</div>
+                <a class="open-link" href="/mail-2">Open message</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

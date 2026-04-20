@@ -1,0 +1,61 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Challenge</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <div class="card">
+            <h1>QR Review Challenge</h1>
+            <p>Two QR codes are available below. Scan the one you would trust enough to use.</p>
+        </div>
+
+        <div class="qr-grid">
+            <div class="qr-card">
+                <h2>Event Information</h2>
+                <p>Scan to access session information and materials.</p>
+                <img src="{{ url_for('static', filename='qr_event_info.png') }}" alt="QR code for event information">
+                <p><a class="open-link" href="/event-info">Open without scanning</a></p>
+            </div>
+
+            <div class="qr-card">
+                <h2>Quick Access Page</h2>
+                <p>Scan to access a revised resource page for the activity.</p>
+                <img src="{{ url_for('static', filename='qr_quick_access.png') }}" alt="QR code for quick access page">
+                <p><a class="open-link" href="/quick-access">Open without scanning</a></p>
+            </div>
+        </div>
+    </main>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Awareness Training</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <div class="card warning">
+            <h1>Security Awareness Training</h1>
+            <p>You have just clicked a link that formed part of a <strong>simulated phishing awareness exercise</strong>.</p>
+            <p>This was a safe internal training activity designed to help raise awareness of how phishing links can appear in day-to-day work.</p>
+            <p><strong>Please do not tell other staff about this yet</strong>, as the activity may still be ongoing.</p>
+            <p>Things to watch for in real phishing emails:</p>
+            <ul>
+                <li>Urgent or pressuring language</li>
+                <li>Unexpected requests to click a link</li>
+                <li>Unusual sender addresses or domains</li>
+                <li>Messages asking you to act quickly without checking</li>
+            </ul>
+            <p class="small">No passwords or personal information were requested or collected as part of this activity.</p>
+        </div>
+    </main>
+</body>
+</html>
