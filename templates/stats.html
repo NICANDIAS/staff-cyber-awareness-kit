@@ -9,36 +9,37 @@
 <body>
     <main class="container">
         <div class="card">
-            <h1>Awareness Activity Stats</h1>
+            <div class="top-nav"><a class="home-link" href="/">← Home</a></div>
+            <h1>Session Stats</h1>
 
-            <div class="stat-box">
-                <h2>Email challenge – Resource Centre opens (Legitimate)</h2>
-                <p class="stat-number">{{ safe_mail_count }}</p>
+            <h2>📧 Activity 1 — Email Challenge</h2>
+            <div class="stat-row">
+                <div class="stat-box"><h3>Clicked Legitimate ✅</h3><p class="stat-number">{{ safe_mail_count }}</p></div>
+                <div class="stat-box"><h3>Clicked Phishing ⚠️</h3><p class="stat-number">{{ awareness_mail_count }}</p></div>
             </div>
 
-            <div class="stat-box">
-                <h2>Email challenge – Staff Updates opens (Phishing)</h2>
-                <p class="stat-number">{{ awareness_mail_count }}</p>
+            <h2>📱 Activity 2 — QR Challenge</h2>
+            <div class="stat-row">
+                <div class="stat-box"><h3>Scanned Legitimate ✅</h3><p class="stat-number">{{ safe_qr_count }}</p></div>
+                <div class="stat-box"><h3>Scanned Suspicious ⚠️</h3><p class="stat-number">{{ awareness_qr_count }}</p></div>
             </div>
 
-            <div class="stat-box">
-                <h2>QR challenge – Event Information opens (Legitimate)</h2>
-                <p class="stat-number">{{ safe_qr_count }}</p>
+            <h2>🔐 Activity 3 — Password Challenge</h2>
+            <div class="stat-row">
+                <div class="stat-box"><h3>Participants</h3><p class="stat-number">{{ password_count }}</p></div>
             </div>
 
-            <div class="stat-box">
-                <h2>QR challenge – Quick Access opens (Phishing)</h2>
-                <p class="stat-number">{{ awareness_qr_count }}</p>
+            <h2>🔍 Activity 4 — Breach Check</h2>
+            <div class="stat-row">
+                <div class="stat-box"><h3>Checks Run</h3><p class="stat-number">{{ breach_count }}</p></div>
             </div>
 
-            <div class="button-group">
+            <div class="button-group" style="margin-top:24px;">
                 <a class="action-btn" href="/">Home</a>
-                <a class="action-btn" href="/inbox">Email Challenge</a>
-                <a class="action-btn" href="/qr-challenge">QR Challenge</a>
-                <a class="danger-btn" href="/reset">Reset Counts</a>
+                <a class="danger-btn" href="/reset">Reset All Counts</a>
+                <a class="action-btn" href="/trainer/logout">Lock Trainer View</a>
             </div>
-
-            <p class="small">These are total page visits only.</p>
+            <p class="small">Counts are page visits only. Individual responses are not stored.</p>
         </div>
     </main>
 </body>

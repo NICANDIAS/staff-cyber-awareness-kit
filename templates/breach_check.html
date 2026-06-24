@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breach Check</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="mail-shell">
+        <aside class="sidebar">
+            <h2>Security</h2>
+            <ul>
+                <li>Email Challenge</li>
+                <li>QR Challenge</li>
+                <li>Password Challenge</li>
+                <li class="active">Breach Check</li>
+            </ul>
+        </aside>
+        <section class="mail-content">
+            <div class="mail-toolbar">
+                <div class="top-nav"><a class="home-link" href="/">← Home</a></div>
+                <h1>Have You Been Pwned?</h1>
+                <p class="instruction-banner">🔍 Enter your email address to check if it has appeared in any known data breaches. This uses the official <strong>Have I Been Pwned</strong> API — your email is never stored or shared.</p>
+            </div>
+
+            <div class="card">
+                <h2>Check your email address</h2>
+                <p>Data breaches happen constantly. Your email address may have been leaked through a breach at a service you signed up to years ago — without you knowing.</p>
+
+                <div class="breach-form">
+                    <input type="email" id="email-input" class="breach-input" placeholder="your.email@example.com">
+                    <button class="action-btn" onclick="checkBreach()">Check now</button>
+                </div>
+
+                <p class="small">ℹ️ This check is performed using the <a href="https://haveibeenpwned.com" target="_blank" style="color:#2563eb;">haveibeenpwned.com</a> public API. Your email is sent only to their service to perform the lookup — it is not logged by this app.</p>
+
+                <div id="result-area" style="margin-top:24px;"></div>
+            </div>
+
+            <div class="card">
+                <h2>What is a data breach?</h2>
+                <p>A data breach occurs when attackers gain unauthorised access to a database and steal user information — email addresses, passwords, phone numbers, and more.</p>
+                <h3>Why does it matter?</h3>
+                <ul>
+                    <li><strong>Credential stuffing:</strong> Attackers take leaked email/password pairs and try them on hundreds of other websites automatically</li>
+                    <li><strong>Targeted phishing:</strong> Knowing your email is active makes you a higher-value target</li>
+                    <li><strong>Password reuse risk:</strong> If you used the same password on multiple sites, one breach compromises them all</li>
+                </ul>
+                <h3>What to do if you are breached</h3>
+                <ul>
+                    <li>Change the password on the breached service immediately</li>
+                    <li>Change the same password anywhere else you used it</li>
+                    <li>Enable two-factor authentication (2FA) where available</li>
+                    <li>Consider using a password manager so every account has a unique password</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script>
+    function checkBreach() {
+        const email = document.getElementById('email-input').value.trim();
+        const resultArea = document.getElementById('result-area');
+
+        if (!email || !email.includes('@')) {
+            resultArea.innerHTML = '<div class="feedback-box warning"><p>Please enter a valid email address.</p></div>';
+            return;
+        }
+
+        resultArea.innerHTML = `
+            <div class="feedback-box info">
+                <h3>🔍 Ready to check</h3>
+                <p>Click the button below — it will open <strong>haveibeenpwned.com</strong> in a new tab with your email already searched.</p>
+                <p>The site will show you every known data breach your email has appeared in.</p>
+                <a class="action-btn" href="https://haveibeenpwned.com/account/${encodeURIComponent(email)}" target="_blank">
+                    Check on Have I Been Pwned →
+                </a>
+                <p class="small" style="margin-top:16px;">ℹ️ This opens the official public website. Your email is not stored by this app.</p>
+            </div>
+        `;
+    }
+
+    document.getElementById('email-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') checkBreach();
+    });
+</script>
+</body>
+</html>

@@ -1,5 +1,6 @@
-```text
 venv/
 __pycache__/
 *.pyc
+awareness.db
 data/awareness.db
+.DS_Store

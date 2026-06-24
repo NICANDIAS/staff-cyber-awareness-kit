@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Yet Available</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta http-equiv="refresh" content="10">
+</head>
+<body>
+    <main class="container" style="max-width:500px;">
+        <div class="card" style="text-align:center;padding:48px 32px;">
+            <div style="font-size:3rem;margin-bottom:16px;">🔒</div>
+            <h1>Activity {{ activity_number }} is not open yet</h1>
+            <p>Please wait for your trainer to unlock the next activity.</p>
+            <p class="small">This page will check automatically every 10 seconds.</p>
+            <a class="action-btn" href="/" style="margin-top:16px;display:inline-block;">← Back to Home</a>
+        </div>
+    </main>
+</body>
+</html>

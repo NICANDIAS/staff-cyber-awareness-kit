@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta http-equiv="refresh" content="15">
+</head>
+<body>
+    <main class="container">
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <h1 style="margin:0;">Trainer Dashboard</h1>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <span class="small" style="align-self:center;">Auto-refreshes every 15s</span>
+                    <a class="action-btn small-btn" href="/trainer/dashboard">↻ Refresh now</a>
+                    <a class="home-link small-btn" href="/trainer/logout" style="padding:8px 14px;background:#f3f4f6;border-radius:8px;color:#374151;">🔒 Lock</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity unlock controls -->
+        <div class="card">
+            <h2>Session Control — Current Activity: <span class="active-badge">Activity {{ active }}</span></h2>
+            <p>Unlock the next activity when you are ready. Staff cannot proceed until you do.</p>
+
+            <div class="activity-control-grid">
+
+                {% for i, label, icon in [
+                    (1, 'Email Phishing Challenge', '📧'),
+                    (2, 'QR Code Challenge', '📱'),
+                    (3, 'Password Strength Challenge', '🔐'),
+                    (4, 'Have You Been Pwned', '🔍')
+                ] %}
+                <div class="control-card {% if active == i %}control-active{% elif active > i %}control-done{% else %}control-locked{% endif %}">
+                    <div class="control-icon">{{ icon }}</div>
+                    <div class="control-label">Activity {{ i }}</div>
+                    <div class="control-name">{{ label }}</div>
+                    <div class="control-status">
+                        {% if active > i %}✅ Completed
+                        {% elif active == i %}▶ In progress
+                        {% else %}🔒 Locked
+                        {% endif %}
+                    </div>
+                    {% if active != i %}
+                    <form method="POST" action="/trainer/unlock/{{ i }}" style="margin-top:10px;">
+                        <button class="action-btn small-btn" type="submit">
+                            {% if active > i %}↩ Go back to this{% else %}Unlock this →{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div style="margin-top:20px;">
+                <form method="POST" action="/trainer/reset" onsubmit="return confirm('Reset all counts and return to Activity 1?')">
+                    <button class="danger-btn" type="submit">⟳ Reset session &amp; return to Activity 1</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Live stats -->
+        <div class="card">
+            <h2>Live Results</h2>
+
+            <h3>📧 Activity 1 — Email Challenge</h3>
+            <div class="stat-row">
+                <div class="stat-box"><p class="stat-label">Clicked Legitimate ✅</p><p class="stat-number">{{ safe_mail_count }}</p></div>
+                <div class="stat-box"><p class="stat-label">Clicked Phishing ⚠️</p><p class="stat-number">{{ awareness_mail_count }}</p></div>
+            </div>
+
+            <h3>📱 Activity 2 — QR Challenge</h3>
+            <div class="stat-row">
+                <div class="stat-box"><p class="stat-label">Scanned Legitimate ✅</p><p class="stat-number">{{ safe_qr_count }}</p></div>
+                <div class="stat-box"><p class="stat-label">Scanned Suspicious ⚠️</p><p class="stat-number">{{ awareness_qr_count }}</p></div>
+            </div>
+
+            <h3>🔐 Activity 3 — Password Challenge</h3>
+            <div class="stat-row">
+                <div class="stat-box"><p class="stat-label">Participants</p><p class="stat-number">{{ password_count }}</p></div>
+            </div>
+
+            <h3>🔍 Activity 4 — Breach Check</h3>
+            <div class="stat-row">
+                <div class="stat-box"><p class="stat-label">Checks Run</p><p class="stat-number">{{ breach_count }}</p></div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

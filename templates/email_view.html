@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="mail-shell">
+        <aside class="sidebar">
+            <h2>Mail</h2>
+            <ul>
+                <li class="active">Inbox (2)</li>
+                <li>Sent</li>
+                <li>Drafts</li>
+                <li>Archive</li>
+            </ul>
+        </aside>
+        <section class="mail-content">
+            <div class="mail-toolbar">
+                <div class="top-nav"><a class="home-link" href="/inbox">← Back to Inbox</a></div>
+            </div>
+
+            <div class="email-full">
+                <h2 class="email-subject">{{ subject }}</h2>
+
+                <table class="email-headers">
+                    <tr>
+                        <td class="header-label">From:</td>
+                        <td class="header-value">{{ sender_name }} &lt;{{ sender_email }}&gt;</td>
+                    </tr>
+                    <tr>
+                        <td class="header-label">To:</td>
+                        <td class="header-value">{{ recipient }}</td>
+                    </tr>
+                    <tr>
+                        <td class="header-label">Date:</td>
+                        <td class="header-value">{{ sent_date }}</td>
+                    </tr>
+                    <tr>
+                        <td class="header-label">Reply-To:</td>
+                        <td class="header-value">{{ reply_to }}</td>
+                    </tr>
+                </table>
+
+                <hr class="email-divider">
+
+                <div class="email-body">
+                    {{ body | safe }}
+                </div>
+
+                <hr class="email-divider">
+
+                <div class="email-judgement">
+                    <p><strong>Is this email legitimate or a phishing attempt?</strong></p>
+                    <div class="button-group">
+                        <a class="action-btn" href="{{ safe_url }}">✅ This looks legitimate</a>
+                        <a class="danger-btn" href="{{ phish_url }}">⚠️ This looks like phishing</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

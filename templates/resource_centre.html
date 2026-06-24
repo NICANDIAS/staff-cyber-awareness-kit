@@ -8,17 +8,34 @@
 </head>
 <body>
     <main class="container">
+        {% if correct == "1" %}
         <div class="card info">
-            <h1>Resource Centre</h1>
-            <p>You opened a normal internal resource page.</p>
-            <p>This represents a standard work-related link that staff may receive during day-to-day activities.</p>
+            <div class="top-nav"><a class="home-link" href="/inbox">← Back to Inbox</a></div>
+            <h1>✅ Correct — that was the legitimate email.</h1>
+            <p>Well spotted. You correctly identified the safe message.</p>
+            <h2>What made it legitimate</h2>
             <ul>
-                <li>Not every message is malicious</li>
-                <li>The goal is to pause and assess before clicking</li>
-                <li>Trusted context and familiarity matter</li>
+                <li>The sender address used the real college domain: <code>s.taylor@dudleycol.ac.uk</code></li>
+                <li>The Reply-To matched the sender — no hidden redirect</li>
+                <li>The subject and body were specific, timely, and relevant</li>
+                <li>No login prompt or credential request was included in the email</li>
             </ul>
             <p><strong>Please do not tell others what you selected yet</strong>, as the activity may still be ongoing.</p>
         </div>
+        {% else %}
+        <div class="card warning">
+            <div class="top-nav"><a class="home-link" href="/inbox">← Back to Inbox</a></div>
+            <h1>⚠️ Not quite — this was actually the legitimate email.</h1>
+            <p>You marked the safe email as phishing. Here is what to look for next time.</p>
+            <h2>Why this one was legitimate</h2>
+            <ul>
+                <li>Sender domain was the real <code>dudleycol.ac.uk</code> — no character substitution</li>
+                <li>Reply-To matched the sender address exactly</li>
+                <li>The message asked for a known, expected action with a specific deadline</li>
+            </ul>
+            <p><strong>Please do not tell others what you selected yet</strong>, as the activity may still be ongoing.</p>
+        </div>
+        {% endif %}
     </main>
 </body>
 </html>

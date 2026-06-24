@@ -5,19 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Cyber Awareness</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta http-equiv="refresh" content="10">
 </head>
 <body>
     <main class="container">
         <div class="card">
-            <h1>Staff Cyber Awareness Activity</h1>
-            <p>This app hosts the staff awareness challenges and results pages.</p>
+            <h1>Staff Cyber Awareness Day</h1>
+            <p>Dudley College of Technology — work through the activities as your trainer unlocks them.</p>
 
-            <div class="button-group">
-                <a class="action-btn" href="/inbox">Open Email Challenge</a>
-                <a class="action-btn" href="/qr-challenge">Open QR Challenge</a>
-                <a class="action-btn" href="/stats">View Stats</a>
-                <a class="danger-btn" href="/reset">Reset Counts</a>
+            <div class="activity-grid">
+
+                {% for i, href, icon, title, desc in [
+                    (1, '/inbox',              '📧', 'Email Phishing Challenge',    'Can you spot the phishing email?'),
+                    (2, '/qr-challenge',       '📱', 'QR Code Challenge',           'Which QR code would you trust?'),
+                    (3, '/password-challenge', '🔐', 'Password Strength Challenge', 'Rate 7 passwords — weak, moderate, or strong?'),
+                    (4, '/breach-check',       '🔍', 'Have You Been Pwned?',        'Check if your email appeared in a data breach.')
+                ] %}
+                    {% if i <= active %}
+                    <a class="activity-card {% if i == active %}activity-current{% endif %}" href="{{ href }}">
+                        <div class="activity-icon">{{ icon }}</div>
+                        <div class="activity-title">Activity {{ i }}</div>
+                        <div class="activity-name">{{ title }}</div>
+                        <div class="activity-desc">{{ desc }}</div>
+                        {% if i == active %}<div class="activity-open-badge">▶ Open now</div>{% else %}<div class="activity-done-badge">✅ Done</div>{% endif %}
+                    </a>
+                    {% else %}
+                    <div class="activity-card activity-locked">
+                        <div class="activity-icon">🔒</div>
+                        <div class="activity-title">Activity {{ i }}</div>
+                        <div class="activity-name">{{ title }}</div>
+                        <div class="activity-desc">Waiting for trainer to unlock</div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+
             </div>
+            <p class="small" style="margin-top:16px;">This page refreshes automatically every 10 seconds.</p>
         </div>
     </main>
 </body>
